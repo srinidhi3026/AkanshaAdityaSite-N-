@@ -140,10 +140,8 @@ html,body{margin:0;height:100%;background:#12030a;color:var(--ivory);font-family
 
 .scene.hall{background:#e4c48e}
 .hallsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hall-chips{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;border-radius:22px 22px 0 0;background:linear-gradient(180deg,rgba(43,10,16,0),rgba(43,10,16,.78) 24%,rgba(43,10,16,.9))}
-.hall-chips li{color:#3d0f18;background:rgba(253,248,238,.98);border-color:#b0832f;box-shadow:0 4px 14px rgba(0,0,0,.24)}
-.scene.hall .next{left:auto;right:18px;top:max(18px,env(safe-area-inset-top,0px));bottom:auto;transform:none;animation:hall-bob 2s ease-in-out infinite}
-@keyframes hall-bob{50%{transform:translateY(-5px)}}
+.hall-chips{position:absolute;left:0;right:0;bottom:88px;margin:0;padding:0 1rem}
+.hall-chips li{color:#3d0f18;background:rgba(253,248,238,.88);border-color:#b0832f}
 
 /* light venue scenes */
 .scene.light{background:#ecd3a3}
