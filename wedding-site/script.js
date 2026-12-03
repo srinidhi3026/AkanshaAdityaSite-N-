@@ -30,7 +30,7 @@
   };
   document.addEventListener('pointerdown', startMusicOnGesture);
   document.addEventListener('keydown', startMusicOnGesture);
-  playMusic();
+  musicToggle.click();
 
   scenes.forEach((_, i) => { if (i >= 3) dots.appendChild(document.createElement('i')); });
 
