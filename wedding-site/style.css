@@ -31,6 +31,8 @@ html,body{margin:0;height:100%;background:#12030a;color:var(--ivory);font-family
 .reveal{opacity:0;animation:fade 1.6s ease forwards}
 .r1{animation-delay:2.4s}.r2{animation-delay:2.9s}.r3{animation-delay:3.3s}.r4{animation-delay:3.8s}
 #openBtn{animation:fade 1.2s ease 3.8s forwards;opacity:0}
+#s0 .center{transform:translateY(-2rem)}
+#s0 .bottom{gap:1.1rem}
 
 /* ── dust & petals ── */
 .dust,.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -138,8 +140,10 @@ html,body{margin:0;height:100%;background:#12030a;color:var(--ivory);font-family
 
 .scene.hall{background:#e4c48e}
 .hallsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hall-chips{position:absolute;left:0;right:0;bottom:88px;margin:0;padding:0 1rem}
-.hall-chips li{color:#3d0f18;background:rgba(253,248,238,.88);border-color:#b0832f}
+.hall-chips{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;border-radius:22px 22px 0 0;background:linear-gradient(180deg,rgba(43,10,16,0),rgba(43,10,16,.78) 24%,rgba(43,10,16,.9))}
+.hall-chips li{color:#3d0f18;background:rgba(253,248,238,.98);border-color:#b0832f;box-shadow:0 4px 14px rgba(0,0,0,.24)}
+.scene.hall .next{left:auto;right:18px;top:max(18px,env(safe-area-inset-top,0px));bottom:auto;transform:none;animation:hall-bob 2s ease-in-out infinite}
+@keyframes hall-bob{50%{transform:translateY(-5px)}}
 
 /* light venue scenes */
 .scene.light{background:#ecd3a3}
@@ -240,12 +244,6 @@ body{font-weight:600}
 .light .ev .d{font-size:1.02rem;color:#2e1b14;margin:0}
 .light .ev .t{display:inline-block;margin-top:.35rem;padding:.38rem 1.05rem;border-radius:999px;background:linear-gradient(180deg,#7d1425,#5a0d1b);color:#fbeab0;font-family:'Playfair Display',serif;font-style:normal;font-weight:700;font-size:1.18rem;letter-spacing:.03em;border:1px solid #cfa24a;box-shadow:0 3px 8px rgba(90,13,27,.35)}
 .light .ev>svg{box-sizing:border-box;width:40px;height:40px;padding:7px 6px;margin-bottom:.15rem;border-radius:50%;background:radial-gradient(circle at 50% 35%,#7d1425,#4a0a16);border:1.5px solid #cfa24a;box-shadow:0 2px 6px rgba(90,13,27,.35)}
-
-/* opening is automatic: a thin gold line fills, then the invitation begins */
-.loadbar{width:150px;height:2px;border-radius:2px;background:rgba(230,195,106,.25);overflow:hidden;opacity:0;animation:fade .8s ease 3.8s forwards;margin-top:.2rem}
-.loadbar i{display:block;height:100%;background:linear-gradient(90deg,#b0832f,#f3dd9e);transform-origin:left;transform:scaleX(0);animation:bar 2.4s linear 3.8s forwards}
-@keyframes bar{to{transform:scaleX(1)}}
-
 
 #s3 .fit>.kicker{letter-spacing:.1em;font-size:.68rem}
 #s3 .fit>.kicker,#s3 .fit>.hosts,#s3 .fit>.body,#s3 .fit>.small{text-wrap:balance}

@@ -5,9 +5,10 @@
   const dots = $('#dots');
   let cur = 0, busy = false, auto = false, timers = [];
 
-  /* ── background music (starts on the first user gesture when browsers require it) ── */
+  /* ── background music ── */
   const music = $('#bgMusic');
   const musicToggle = $('#musicToggle');
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
   const setMusicState = playing => {
     musicToggle.classList.toggle('playing', playing);
     musicToggle.setAttribute('aria-pressed', String(playing));
@@ -18,19 +19,15 @@
     if (unmute) music.muted = false;
     return music.play()
       .then(() => setMusicState(true))
-      .catch(() => setMusicState(false));
+      .catch(error => {
+        setMusicState(false);
+        console.error('Unable to play background music:', error);
+        toast('Unable to play music. Please try again.');
+      });
   };
   music.addEventListener('play', () => setMusicState(true));
   music.addEventListener('pause', () => setMusicState(false));
   musicToggle.addEventListener('click', () => music.paused ? playMusic(true) : music.pause());
-  const startMusicOnGesture = () => {
-    playMusic(true);
-    document.removeEventListener('pointerdown', startMusicOnGesture);
-    document.removeEventListener('keydown', startMusicOnGesture);
-  };
-  document.addEventListener('pointerdown', startMusicOnGesture);
-  document.addEventListener('keydown', startMusicOnGesture);
-  musicToggle.click();
 
   scenes.forEach((_, i) => { if (i >= 3) dots.appendChild(document.createElement('i')); });
 
@@ -67,13 +64,16 @@
     fit(scenes[n]);
   }
 
-  /* ── 1 → 2 : open the invitation, then everything runs by itself ── */
+  /* ── 1 → 2 : the opening gesture starts music and the invitation ── */
   function startAuto() {
     stopAuto(); auto = true;
     show(1);
     later(unroll, 1100);
   }
-  later(startAuto, 6200);
+  $('#openBtn').addEventListener('click', () => {
+    playMusic(true);
+    startAuto();
+  });
 
   /* ── 2: scroll unrolls → doors ── */
   async function unroll() {
@@ -136,13 +136,11 @@
     const t = $('#temple'); t.classList.remove('open', 'gone');
     $('#enterBtn').style.visibility = 'visible';
     const s0 = $('#s0'); s0.classList.remove('active'); void s0.offsetWidth;
-    $$('.reveal,.ganesha,.glow,.loadbar,.loadbar i,.draw path,.draw circle', s0).forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    $$('.reveal,.ganesha,.glow,#openBtn,.draw path,.draw circle', s0).forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
     busy = false; show(0);
-    later(startAuto, 6200);
   });
 
   /* ── share ── */
-  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
   $('#shareBtn').addEventListener('click', async () => {
     const data = { title: document.title, text: 'You are cordially invited to the wedding of Akansha Ramesh & Aditya Hegde — 10th February 2027, Bengaluru.', url: location.href };
     try {
