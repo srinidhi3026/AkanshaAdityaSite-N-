@@ -30,6 +30,7 @@
   music.addEventListener('pause', () => setMusicState(false));
   musicToggle.addEventListener('click', () => music.paused ? playMusic(true) : music.pause());
   $('#mapBtn').addEventListener('click', () => music.pause());
+  $('#directionsBtn').addEventListener('click', () => music.pause());
 
   scenes.forEach((_, i) => { if (i >= 3) dots.appendChild(document.createElement('i')); });
 
