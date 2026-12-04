@@ -8,6 +8,7 @@
   /* ── background music ── */
   const music = $('#bgMusic');
   const musicToggle = $('#musicToggle');
+  let finalMusicTimer = null;
   const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
   const setMusicState = playing => {
     musicToggle.classList.toggle('playing', playing);
@@ -28,6 +29,7 @@
   music.addEventListener('play', () => setMusicState(true));
   music.addEventListener('pause', () => setMusicState(false));
   musicToggle.addEventListener('click', () => music.paused ? playMusic(true) : music.pause());
+  $('#mapBtn').addEventListener('click', () => music.pause());
 
   scenes.forEach((_, i) => { if (i >= 3) dots.appendChild(document.createElement('i')); });
 
@@ -54,6 +56,8 @@
   fitAll();
 
   function show(n) {
+    clearTimeout(finalMusicTimer);
+    finalMusicTimer = null;
     cur = n;
     scenes.forEach((s, i) => s.classList.toggle('active', i === n));
     $$('i', dots).forEach((d, i) => d.classList.toggle('on', i === n - 3));
@@ -62,28 +66,33 @@
     const sc = $('.scroller', scenes[n]);
     if (sc) sc.scrollTop = 0;
     fit(scenes[n]);
+    if (n === scenes.length - 1) {
+      finalMusicTimer = setTimeout(() => {
+        if (cur === n) music.pause();
+      }, 3000);
+    }
   }
 
   /* ── 1 → 2 : the opening gesture starts music and the invitation ── */
   function startAuto() {
     stopAuto(); auto = true;
     show(1);
-    later(unroll, 1100);
+    later(unroll, 4000);
   }
   $('#openBtn').addEventListener('click', () => {
-    playMusic(true);
     startAuto();
+    playMusic(true);
   });
 
   /* ── 2: scroll unrolls → doors ── */
   async function unroll() {
-    if (busy) return; busy = true;
+    if (busy || cur !== 1) return; busy = true;
     $('#scroll').classList.add('open');
     $('#s1').classList.add('unrolled');
-    await wait(2400);
+    await wait(4000);
     show(2);
     busy = false;
-    if (auto) later(enter, 1200);
+    if (auto) enter();
   }
   const sw = $('#scrollWrap');
   sw.addEventListener('click', unroll);
@@ -91,7 +100,7 @@
 
   /* ── 3: doors open → welcome → (auto) wedding celebrations ── */
   async function enter() {
-    if (busy) return; busy = true;
+    if (busy || cur !== 2) return; busy = true;
     const t = $('#temple');
     $('#enterBtn').style.visibility = 'hidden';
     t.classList.add('open');
@@ -131,6 +140,8 @@
   /* ── replay ── */
   $('#replayBtn').addEventListener('click', () => {
     stopAuto();
+    music.currentTime = 0;
+    playMusic(true);
     $('#scroll').classList.remove('open');
     $('#s1').classList.remove('unrolled');
     const t = $('#temple'); t.classList.remove('open', 'gone');
